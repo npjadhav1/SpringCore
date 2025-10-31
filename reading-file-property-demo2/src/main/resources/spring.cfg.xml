@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- constructor based dependency injection bean definitions here -->
+    <bean class="org.example.Employee" name="employee" scope="singletone">
+        <constructor-arg name="id" value="101"/>
+        <constructor-arg name="name" value="Nikita"/>
+        <constructor-arg name="salary" value="90000"/>
+        <constructor-arg name="address" value="pune"/>
+    </bean>
+
+    <bean class="org.example.Employee" name="employee2" scope="singletone">
+        <property name="id" value="101"/>
+        <property name="name" value="Nikita"/>
+        <property name="salary" value="90000"/>
+        <property name="address" value="pune"/>
+    </bean>
+
+</beans>

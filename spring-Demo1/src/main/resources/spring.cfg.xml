@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+    <bean class="org.example.Employee" name="employeeRef" scope="singleton">
+        <property name="id" value="101"/>
+        <property name="name" value="nikita"/>
+        <property name="age" value="20"/>
+        <property name="salary" value="90000"/>
+    </bean>
+
+    <bean class="org.example.controller.CourseController" name="courseController">
+          <constructor-arg name="courseService" ref="courseService"/>
+    </bean>
+
+    <bean class="org.example.service.CourseService" name="courseService">
+          <constructor-arg name="courseDao" ref="courseDao"/>
+    </bean>
+
+    <bean class="org.example.dao.CoarseDao" name="courseDao">
+
+    </bean>
+
+</beans>

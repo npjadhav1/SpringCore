@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Bean definition -->
+    <bean class="org.example.controller.CoarseController" name="controller" scope="singleton">
+        <constructor-arg name="coarseService" ref="service">
+        </constructor-arg>
+    </bean>
+    <bean class="org.example.service.CoarseService" name="service" scope="singleton">
+        <constructor-arg name="coarseDao" ref="dao">
+        </constructor-arg>
+    </bean>
+    <bean class="org.example.dao.CoarseDao" name="dao" scope="singleton">
+    </bean>
+
+</beans>
